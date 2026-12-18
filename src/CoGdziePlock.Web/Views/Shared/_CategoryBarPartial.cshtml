@@ -1,0 +1,27 @@
+@using CoGdziePlock.Web.Data
+@inject ApplicationDbContext Db
+@{
+    // kategorie widoczne w pasku pod menu
+    var categories = Db.Categories
+        .Where(c => c.Display == true)
+        .OrderBy(c => c.SortOrder)
+        .ToList();
+    string selected = ViewContext.HttpContext.Request.Query["Kategoria"].ToString();
+}
+<nav class="category-bar" aria-label="Kategorie wydarzeń">
+    <div class="container">
+        <ul class="category-list">
+            @foreach (var c in categories)
+            {
+                bool isActive = selected == c.CategoryId.ToString();
+                <li>
+                    <a asp-controller="Events" asp-action="Index" asp-route-Kategoria="@c.CategoryId"
+                       class="category-link @(isActive ? "active" : "")" aria-current="@(isActive ? "page" : null)">
+                        <i class="bi bi-@c.Icon" aria-hidden="true"></i>
+                        <span>@c.Name</span>
+                    </a>
+                </li>
+            }
+        </ul>
+    </div>
+</nav>

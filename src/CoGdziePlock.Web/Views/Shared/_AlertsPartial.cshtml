@@ -1,0 +1,17 @@
+@* Komunikaty po zapisaniu danych (przekazywane przez TempData). role="status" ogłasza je czytnikom ekranu. *@
+@if (TempData["Success"] != null)
+{
+    <div class="container mt-3">
+        <div class="alert alert-success" role="status">
+            <i class="bi bi-check-circle" aria-hidden="true"></i> @TempData["Success"]
+        </div>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="container mt-3">
+        <div class="alert alert-danger" role="alert">
+            <i class="bi bi-exclamation-circle" aria-hidden="true"></i> @TempData["Error"]
+        </div>
+    </div>
+}

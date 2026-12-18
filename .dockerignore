@@ -1,0 +1,6 @@
+**/bin
+**/obj
+**/.vs
+**/TestResults
+src/CoGdziePlock.Web/wwwroot/posters/*.jpg
+src/CoGdziePlock.Web/wwwroot/posters/*.png

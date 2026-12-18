@@ -1,0 +1,82 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Wydarzenia w Płocku";
+}
+
+<section class="section" aria-labelledby="featured-heading">
+    <h1 id="featured-heading" class="section-title">Wyróżnione wydarzenia</h1>
+
+    @if (Model.Featured.Count == 0)
+    {
+        <p class="text-center">Brak wyróżnionych wydarzeń. Zajrzyj wkrótce!</p>
+    }
+    else
+    {
+        @* Karuzela przewija się tylko po kliknięciu strzałki – bez automatycznego ruchu (wymóg dostępności) *@
+        <div class="featured" data-carousel>
+            <button type="button" class="featured-nav" data-carousel-prev>
+                <i class="bi bi-chevron-left" aria-hidden="true"></i><span class="visually-hidden">Poprzednie wydarzenia</span>
+            </button>
+            <ul class="featured-track" tabindex="0" aria-label="Wyróżnione wydarzenia – lista przewijana poziomo">
+                @foreach (var item in Model.Featured)
+                {
+                    <li class="featured-item">
+                        <a asp-controller="Events" asp-action="Details" asp-route-id="@item.EventId" class="featured-link">
+                            <img src="@item.PosterUrl" alt="" width="640" height="400" />
+                            <span class="featured-caption">
+                                <span class="featured-title">@item.Title</span>
+                                <span class="featured-meta">
+                                    <i class="bi bi-calendar-event" aria-hidden="true"></i> @item.StartDate.ToString("dd.MM.yyyy") ·
+                                    <i class="bi bi-geo-alt" aria-hidden="true"></i> @item.Location
+                                </span>
+                            </span>
+                        </a>
+                    </li>
+                }
+            </ul>
+            <button type="button" class="featured-nav" data-carousel-next>
+                <i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Następne wydarzenia</span>
+            </button>
+        </div>
+    }
+</section>
+
+<section class="section pt-0" aria-labelledby="upcoming-heading">
+    <div class="container">
+        <h2 id="upcoming-heading" class="section-title">Najbliższe wydarzenia</h2>
+
+        @if (Model.Upcoming.Count == 0)
+        {
+            <div class="empty-state">
+                <p>Nie ma jeszcze zaplanowanych wydarzeń.</p>
+                <a class="btn btn-brand" asp-controller="Events" asp-action="Create">Zgłoś pierwsze wydarzenie</a>
+            </div>
+        }
+        else
+        {
+            <div class="card-grid card-grid-5">
+                @foreach (var item in Model.Upcoming)
+                {
+                    <partial name="_EventCardPartial" model="item" />
+                }
+            </div>
+            <p class="text-center mt-4">
+                <a class="btn btn-brand btn-lg" asp-controller="Events" asp-action="Index">
+                    Zobacz wszystkie nadchodzące wydarzenia (@Model.UpcomingCount)
+                </a>
+            </p>
+        }
+    </div>
+</section>
+
+@if (!SignInManager.IsSignedIn(User))
+{
+    <section class="section cta-band" aria-labelledby="cta-heading">
+        <div class="container text-center narrow">
+            <h2 id="cta-heading" class="h3 fw-bold">Organizujesz wydarzenie w Płocku?</h2>
+            <p class="mb-3">Załóż bezpłatne konto i zgłoś je w kilka minut. Po akceptacji administratora zobaczą je wszyscy mieszkańcy.</p>
+            <a class="btn btn-brand" asp-controller="Account" asp-action="Register">Załóż konto</a>
+            <a class="btn btn-outline-navy" asp-controller="Account" asp-action="Login">Mam już konto</a>
+        </div>
+    </section>
+}

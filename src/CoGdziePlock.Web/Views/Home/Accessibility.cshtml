@@ -1,0 +1,86 @@
+@{
+    ViewData["Title"] = "Deklaracja dostępności";
+    // Struktura i identyfikatory zgodne z Zarządzeniem Rektora SWPW nr 14/2021 (Zał. 2, § 3)
+    // oraz art. 10 ustawy z dnia 4 kwietnia 2019 r. o dostępności cyfrowej.
+}
+<article class="container py-5 narrow text-page">
+    <h1 class="page-title">Deklaracja dostępności</h1>
+
+    <section aria-labelledby="a11y-tresc">
+        <h2 id="a11y-tresc">Treść deklaracji</h2>
+        <p id="a11y-wstep">
+            <span id="a11y-podmiot">Szkoła Wyższa im. Pawła Włodkowica w Płocku</span> zobowiązuje się zapewnić dostępność swojej strony internetowej
+            zgodnie z ustawą z dnia 4 kwietnia 2019 r. o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych.
+            Deklaracja dostępności dotyczy serwisu <a id="a11y-url" href="@Url.Action("Index", "Home", null, Context.Request.Scheme)">CoGdziePłock</a>.
+        </p>
+        <ul>
+            <li>Data publikacji strony internetowej: <time id="a11y-data-publikacja" datetime="2026-12-17">2026-12-17</time></li>
+            <li>Data ostatniej istotnej aktualizacji: <time id="a11y-data-aktualizacja" datetime="2026-12-17">2026-12-17</time></li>
+        </ul>
+
+        <h3>Stan dostępności cyfrowej</h3>
+        <p id="a11y-status">Strona internetowa jest <strong>częściowo zgodna</strong> z ustawą o dostępności cyfrowej z powodu niezgodności wymienionych poniżej.</p>
+        <ul>
+            <li>Plakaty dodawane przez użytkowników mogą zawierać tekst w formie grafiki. Zgłaszający są proszeni o podanie opisu alternatywnego, a najważniejsze informacje (data, miejsce, bilety) zawsze są dostępne w treści strony.</li>
+            <li>Opisy wydarzeń tworzą użytkownicy, dlatego nie zawsze są napisane prostym językiem.</li>
+        </ul>
+
+        <h3>Przygotowanie deklaracji</h3>
+        <p>
+            Deklarację sporządzono dnia <time id="a11y-data-sporzadzenie" datetime="2026-12-17">2026-12-17</time>
+            na podstawie samooceny przeprowadzonej przez zespół projektowy z wykorzystaniem listy kontrolnej
+            z Załącznika nr 1 do Wytycznych (Zarządzenie Rektora nr 14/2021) oraz kryteriów WCAG 2.1 na poziomie AA.
+        </p>
+
+        <h3>Ułatwienia w serwisie</h3>
+        <ul>
+            <li>Przycisk „Wysoki kontrast” (kolory czarny i żółty) oraz przyciski zmiany rozmiaru tekstu (A−, A, A+) na górze każdej strony.</li>
+            <li>Łącze „Przejdź do treści” – widoczne po naciśnięciu klawisza <kbd>Tab</kbd>.</li>
+            <li>Pełna obsługa za pomocą klawiatury, widoczne wyróżnienie aktywnego elementu.</li>
+            <li>Brak automatycznie przewijanych i migających elementów.</li>
+            <li>Serwis wyświetla się poprawnie na telefonach i tabletach oraz po powiększeniu do 400%.</li>
+        </ul>
+
+        <h3>Skróty klawiaturowe</h3>
+        <p>Serwis nie definiuje własnych skrótów klawiaturowych. Można korzystać ze standardowych skrótów przeglądarki
+           (<kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> – przechodzenie między elementami, <kbd>Enter</kbd> – aktywacja, <kbd>Ctrl</kbd>+<kbd>+</kbd> – powiększenie).</p>
+    </section>
+
+    <section id="a11y-kontakt" aria-labelledby="a11y-kontakt-naglowek">
+        <h2 id="a11y-kontakt-naglowek">Informacje zwrotne i dane kontaktowe</h2>
+        <p>
+            W przypadku problemów z dostępnością strony internetowej prosimy o kontakt. Osobą kontaktową jest
+            <span id="a11y-osoba">Pełnomocnik Rektora ds. osób z niepełnosprawnościami</span>,
+            e-mail: <a id="a11y-email" href="mailto:dostepnosc@wlodkowic.pl">dostepnosc@wlodkowic.pl</a>,
+            telefon: <a id="a11y-telefon" href="tel:+48243664163">24 366 41 63</a>.
+        </p>
+        <div id="a11y-procedura">
+            <h3>Procedura wnioskowo-skargowa</h3>
+            <p>
+                Każdy ma prawo do wystąpienia z żądaniem zapewnienia dostępności cyfrowej strony internetowej lub jej elementu.
+                Żądanie powinno zawierać dane kontaktowe osoby zgłaszającej, wskazanie strony lub elementu oraz sposób kontaktu.
+                Żądanie zostanie zrealizowane niezwłocznie, nie później niż w ciągu 7 dni od dnia jego wystąpienia.
+                Jeżeli dotrzymanie tego terminu nie jest możliwe, poinformujemy o tym i wskażemy nowy termin, nie dłuższy niż 2 miesiące.
+            </p>
+            <p>
+                W przypadku odmowy można złożyć skargę. Po wyczerpaniu procedury można także złożyć wniosek do
+                <a href="https://bip.brpo.gov.pl/" rel="noopener">Rzecznika Praw Obywatelskich<span class="visually-hidden"> (strona zewnętrzna)</span></a>.
+            </p>
+        </div>
+    </section>
+
+    <section id="a11y-architektura" aria-labelledby="a11y-architektura-naglowek">
+        <h2 id="a11y-architektura-naglowek">Dostępność architektoniczna</h2>
+        <p>
+            Siedziba operatora serwisu – budynek Szkoły Wyższej im. Pawła Włodkowica przy al. Kilińskiego 12 w Płocku.
+            Informacje o dostępności wejścia, korytarzy, wind, miejsc parkingowych dla osób z niepełnosprawnościami,
+            prawie wstępu z psem asystującym oraz możliwości skorzystania z tłumacza języka migowego są dostępne
+            w deklaracji dostępności Uczelni.
+        </p>
+    </section>
+
+    <section id="a11y-aplikacje" aria-labelledby="a11y-aplikacje-naglowek">
+        <h2 id="a11y-aplikacje-naglowek">Aplikacje mobilne</h2>
+        <p>Serwis nie posiada aplikacji mobilnej – działa w przeglądarce telefonu dzięki układowi responsywnemu.</p>
+    </section>
+</article>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 140" preserveAspectRatio="xMidYMax slice">
+<!-- Dekoracyjna panorama Płocka (Wzgórze Tumskie nad Wisłą) – pasek nad stopką -->
+<path fill="#1a3060" d="M0 140 L0 104 Q200 92 420 98 Q560 96 640 88 L660 88 L660 50 L670 34 L680 50 L680 84
+ L720 84 L720 48 L728 48 L728 12 L736 -4 L744 12 L744 48 L766 48 L766 34 Q790 6 814 34 L814 48 L836 48 L836 12 L844 -4 L852 12 L852 48 L860 48 L860 84
+ L900 84 L900 70 L940 70 L940 88 Q1100 90 1250 100 Q1420 106 1600 104 L1600 140 Z"/>
+<path fill="none" stroke="#2f5293" stroke-width="3" stroke-linecap="round" d="M120 128 q24 -6 48 0 t48 0 M520 124 q24 -6 48 0 t48 0 M1010 130 q24 -6 48 0 t48 0 M1380 124 q24 -6 48 0 t48 0"/>
+<g fill="#ef702f" opacity=".75"><rect x="732" y="22" width="6" height="10" rx="3"/><rect x="840" y="22" width="6" height="10" rx="3"/><rect x="787" y="38" width="6" height="10" rx="3"/></g>
+</svg>

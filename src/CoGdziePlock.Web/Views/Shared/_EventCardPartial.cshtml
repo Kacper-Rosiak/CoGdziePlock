@@ -1,0 +1,37 @@
+@model Event
+@{
+    // ShowStatus = true – zamiast kategorii pokazujemy status zgłoszenia (panel użytkownika i administratora)
+    bool showStatus = ViewData["ShowStatus"] != null;
+    // adres przycisku „Szczegóły” – w panelu administratora prowadzi do ekranu moderacji
+    string link = ViewData["CardLink"] as string ?? Url.Action("Details", "Events", new { id = Model.EventId })!;
+    string statusCss = Model.Status switch
+    {
+        EventStatus.Approved => "status-approved",
+        EventStatus.Rejected => "status-rejected",
+        _ => "status-pending"
+    };
+}
+<article class="event-card">
+    <div class="event-card-poster">
+        <img src="@Model.PosterUrl" alt="@Model.PosterAlt" loading="lazy" width="400" height="260" />
+        @* dzień i miesiąc w formie kartki z kalendarza – ukryte dla czytnika, bo pełna data jest niżej *@
+        <span class="date-badge" aria-hidden="true">
+            <span class="date-badge-day">@Model.StartDate.Day</span>
+            <span class="date-badge-month">@Model.StartDate.ToString("MMM")</span>
+        </span>
+        @if (showStatus)
+        {
+            <span class="status-badge @statusCss">@Model.StatusText</span>
+        }
+        else if (Model.Category != null)
+        {
+            <span class="event-card-category"><i class="bi bi-@Model.Category.Icon" aria-hidden="true"></i> @Model.Category.Name</span>
+        }
+    </div>
+    <div class="event-card-body">
+        <h3 class="event-card-title">@Model.Title</h3>
+        <p class="event-card-meta"><i class="bi bi-calendar-event" aria-hidden="true"></i> @Model.StartDate.ToString("dd.MM.yyyy, HH:mm")</p>
+        <p class="event-card-meta"><i class="bi bi-geo-alt" aria-hidden="true"></i> @Model.Location</p>
+        <a href="@link" class="btn btn-outline-navy w-100 mt-auto">Szczegóły<span class="visually-hidden">: @Model.Title</span></a>
+    </div>
+</article>

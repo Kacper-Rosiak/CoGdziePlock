@@ -1,0 +1,37 @@
+# Ciągła integracja: każda zmiana w main i każdy pull request jest budowany i testowany.
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobranie kodu
+        uses: actions/checkout@v4
+
+      - name: Instalacja .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Przywrócenie pakietów NuGet
+        run: dotnet restore CoGdziePlock.sln
+
+      - name: Kompilacja (Release)
+        run: dotnet build CoGdziePlock.sln --configuration Release --no-restore
+
+      - name: Testy jednostkowe + pokrycie kodu
+        run: dotnet test CoGdziePlock.sln --configuration Release --no-build --collect:"XPlat Code Coverage" --logger trx --results-directory TestResults
+
+      - name: Zapis wyników testów
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wyniki-testow
+          path: TestResults
