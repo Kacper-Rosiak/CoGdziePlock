@@ -1,0 +1,38 @@
+@model List<Category>
+@{
+    ViewData["Title"] = "Mapa strony";
+}
+<article class="container py-5 narrow text-page">
+    <h1 class="page-title">Mapa strony</h1>
+    <ul class="sitemap">
+        <li><a asp-controller="Home" asp-action="Index">Strona główna</a></li>
+        <li>
+            <a asp-controller="Events" asp-action="Index">Wszystkie wydarzenia</a>
+            <ul>
+                @foreach (var c in Model)
+                {
+                    <li><a asp-controller="Events" asp-action="Index" asp-route-Kategoria="@c.CategoryId">Kategoria: @c.Name</a></li>
+                }
+            </ul>
+        </li>
+        <li><a asp-controller="Events" asp-action="Calendar">Kalendarz wydarzeń</a></li>
+        <li>
+            Konto użytkownika
+            <ul>
+                <li><a asp-controller="Account" asp-action="Login">Logowanie</a></li>
+                <li><a asp-controller="Account" asp-action="Register">Rejestracja</a></li>
+                <li><a asp-controller="Events" asp-action="Create">Zgłoś wydarzenie</a> (wymaga logowania)</li>
+                <li><a asp-controller="Events" asp-action="MyEvents">Moje zgłoszenia</a> (wymaga logowania)</li>
+            </ul>
+        </li>
+        <li>
+            Informacje
+            <ul>
+                <li><a asp-controller="Home" asp-action="About">O nas</a></li>
+                <li><a asp-controller="Home" asp-action="Terms">Regulamin</a></li>
+                <li><a asp-controller="Home" asp-action="Privacy">Polityka prywatności i cookies</a></li>
+                <li><a asp-controller="Home" asp-action="Accessibility">Deklaracja dostępności</a></li>
+            </ul>
+        </li>
+    </ul>
+</article>

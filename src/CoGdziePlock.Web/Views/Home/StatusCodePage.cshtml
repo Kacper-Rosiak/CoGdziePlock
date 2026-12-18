@@ -1,0 +1,25 @@
+@{
+    int code = (int)(ViewData["Code"] ?? 404);
+    string title = "Wystąpił błąd";
+    string message = "Nie udało się wyświetlić strony.";
+
+    if (code == 404)
+    {
+        title = "Nie znaleziono strony";
+        message = "Strona lub wydarzenie, którego szukasz, nie istnieje albo zostało usunięte.";
+    }
+    else if (code == 403)
+    {
+        title = "Brak dostępu";
+        message = "Nie masz uprawnień do tej strony.";
+    }
+
+    ViewData["Title"] = title;
+}
+<section class="container py-5 text-center narrow">
+    <p class="display-4 fw-bold text-accent mb-0" aria-hidden="true">@code</p>
+    <h1 class="page-title">@title</h1>
+    <p class="lead">@message</p>
+    <a class="btn btn-brand" asp-controller="Home" asp-action="Index">Strona główna</a>
+    <a class="btn btn-outline-navy" asp-controller="Events" asp-action="Index">Przeglądaj wydarzenia</a>
+</section>

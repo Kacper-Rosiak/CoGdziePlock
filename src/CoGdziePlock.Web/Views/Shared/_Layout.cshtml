@@ -1,0 +1,178 @@
+﻿@{
+    var pageTitle = ViewData["Title"] as string;
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    bool isAdminPage = controller == "Admin" || controller == "Moderation" || controller == "Users" || controller == "Categories";
+
+    // zalogowany użytkownik (do wyświetlenia imienia w menu)
+    AppUser? currentUser = null;
+    if (SignInManager.IsSignedIn(User))
+    {
+        currentUser = await UserManager.GetUserAsync(User);
+    }
+}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="@(ViewData["Description"] ?? "CoGdziePłock – wszystkie wydarzenia w Płocku w jednym miejscu: koncerty, sport, nauka, wydarzenia dla dzieci i studentów.")" />
+    <title>@(string.IsNullOrEmpty(pageTitle) ? "CoGdziePłock – wydarzenia w Płocku" : pageTitle + " – CoGdziePłock")</title>
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="~/favicon.ico" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script src="~/js/a11y-init.js" asp-append-version="true"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Przejdź do treści</a>
+
+    @* Pasek dostępności – wymagania Zarządzenia 14/2021, Zał. 2 § 1 pkt 2–3 *@
+    <div class="a11y-bar" role="region" aria-label="Ustawienia dostępności">
+        <div class="container d-flex justify-content-end align-items-center gap-2">
+            <span class="small me-1" id="a11y-label">Rozmiar tekstu:</span>
+            <div class="btn-group btn-group-sm" role="group" aria-labelledby="a11y-label">
+                <button type="button" class="btn btn-a11y" data-font-step="-1" aria-label="Zmniejsz tekst">A−</button>
+                <button type="button" class="btn btn-a11y" data-font-step="0" aria-label="Domyślny rozmiar tekstu">A</button>
+                <button type="button" class="btn btn-a11y" data-font-step="1" aria-label="Powiększ tekst">A+</button>
+            </div>
+            <button type="button" class="btn btn-sm btn-a11y" id="contrast-toggle" aria-pressed="false">
+                <i class="bi bi-circle-half" aria-hidden="true"></i> Wysoki kontrast
+            </button>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Menu główne">
+            <div class="container">
+                <a class="navbar-brand logo" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-arrow-up-right logo-mark" aria-hidden="true"></i>
+                    <span>CoGdzie<span class="logo-accent">Płock</span></span>
+                    <span class="visually-hidden"> – strona główna</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav"
+                        aria-controls="main-nav" aria-expanded="false" aria-label="Pokaż lub ukryj menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="main-nav">
+                    @if (isAdminPage)
+                    {
+                        <ul class="navbar-nav mx-lg-auto">
+                            <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Index"><i class="bi bi-speedometer2" aria-hidden="true"></i> Pulpit</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Moderation" asp-action="Index"><i class="bi bi-list-check" aria-hidden="true"></i> Zgłoszenia</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Users" asp-action="Index"><i class="bi bi-people" aria-hidden="true"></i> Użytkownicy</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Categories" asp-action="Index"><i class="bi bi-tags" aria-hidden="true"></i> Kategorie</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index"><i class="bi bi-arrow-left" aria-hidden="true"></i> Wróć do serwisu</a></li>
+                        </ul>
+                    }
+                    else
+                    {
+                        <ul class="navbar-nav me-lg-3">
+                            <li class="nav-item"><a class="nav-link" asp-controller="Events" asp-action="Index">Wydarzenia</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Events" asp-action="Calendar">Kalendarz</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="About">O nas</a></li>
+                        </ul>
+
+                        <form class="search-form me-lg-auto my-2 my-lg-0" role="search" method="get" asp-controller="Events" asp-action="Index">
+                            <label for="site-search" class="visually-hidden">Szukaj wydarzeń</label>
+                            <input id="site-search" class="form-control" type="search" name="Fraza" placeholder="Szukaj..."
+                                   value="@Context.Request.Query["Fraza"]" maxlength="100" autocomplete="off" />
+                            <button class="search-btn" type="submit"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Szukaj</span></button>
+                        </form>
+                    }
+
+                    <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2 ms-lg-3">
+                        @if (currentUser != null)
+                        {
+                            <div class="dropdown">
+                                <button class="btn btn-avatar dropdown-toggle" type="button" id="user-menu" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="avatar"><i class="bi bi-person" aria-hidden="true"></i></span>
+                                    <span class="visually-hidden">Menu konta: </span><span class="d-lg-none">@currentUser.FullName</span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="user-menu">
+                                    <li><span class="dropdown-item-text small text-muted">Zalogowano jako<br /><strong>@currentUser.FullName</strong></span></li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li><a class="dropdown-item" asp-controller="Events" asp-action="MyEvents"><i class="bi bi-list-ul" aria-hidden="true"></i> Moje zgłoszenia</a></li>
+                                    @if (User.IsInRole("admin"))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="Index"><i class="bi bi-shield-check" aria-hidden="true"></i> Panel administratora</a></li>
+                                    }
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        <form method="post" asp-controller="Account" asp-action="Logout">
+                                            <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Wyloguj się</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        }
+                        else
+                        {
+                            <a class="nav-link text-white" asp-controller="Account" asp-action="Login">Zaloguj się</a>
+                        }
+                        @if (!isAdminPage)
+                        {
+                            <a class="btn btn-brand" asp-controller="Events" asp-action="Create"><i class="bi bi-plus-lg" aria-hidden="true"></i> Dodaj wydarzenie</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        @if (!isAdminPage)
+        {
+            <partial name="_CategoryBarPartial" />
+        }
+    </header>
+
+    <main id="main" tabindex="-1" class="site-main">
+        <partial name="_AlertsPartial" />
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-5">
+                    <p class="logo h4 mb-2"><i class="bi bi-arrow-up-right logo-mark" aria-hidden="true"></i> CoGdzie<span class="logo-accent">Płock</span></p>
+                    <p class="mb-0">Wszystkie wydarzenia w Płocku w jednym miejscu. Serwis tworzony przez mieszkańców i organizatorów.</p>
+                </div>
+                <nav class="col-6 col-md-3" aria-label="Informacje">
+                    <h2 class="h6 text-uppercase">Serwis</h2>
+                    <ul class="list-unstyled">
+                        <li><a asp-controller="Home" asp-action="About">O nas</a></li>
+                        <li><a asp-controller="Home" asp-action="Terms">Regulamin</a></li>
+                        <li><a asp-controller="Home" asp-action="Privacy">Polityka prywatności i cookies</a></li>
+                        <li><a asp-controller="Home" asp-action="Accessibility">Deklaracja dostępności</a></li>
+                        <li><a asp-controller="Home" asp-action="Sitemap">Mapa strony</a></li>
+                    </ul>
+                </nav>
+                <div class="col-6 col-md-4">
+                    <h2 class="h6 text-uppercase">Kontakt</h2>
+                    <p class="mb-1">Szkoła Wyższa im. Pawła Włodkowica<br />al. Kilińskiego 12, 09-402 Płock</p>
+                    <p class="mb-0"><a href="mailto:kontakt@cogdzieplock.pl">kontakt@cogdzieplock.pl</a></p>
+                </div>
+            </div>
+            <p class="small mt-4 mb-0 footer-copy">© @DateTime.Now.Year CoGdziePłock · projekt studencki SWPW w Płocku</p>
+        </div>
+    </footer>
+
+    <div class="cookie-notice" id="cookie-notice" role="region" aria-label="Informacja o plikach cookies" hidden>
+        <div class="container d-flex flex-column flex-md-row align-items-md-center gap-3">
+            <p class="mb-0 flex-grow-1">
+                Serwis używa wyłącznie niezbędnych plików cookies (logowanie i zabezpieczenie formularzy).
+                Nie stosujemy cookies reklamowych ani analitycznych.
+                <a asp-controller="Home" asp-action="Privacy">Polityka prywatności i cookies</a>
+            </p>
+            <button type="button" class="btn btn-brand btn-sm" id="cookie-accept">Rozumiem</button>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

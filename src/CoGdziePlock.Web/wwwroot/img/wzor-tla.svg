@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+<!-- Wzór tła strony: drobne ikony wydarzeń narysowane białą linią (kafelek powtarzany w CSS).
+     Biała linia tylko rozjaśnia tło, więc nie obniża kontrastu tekstu. -->
+<g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6">
+  <!-- nuta -->
+  <g transform="translate(34 40) rotate(-12)"><ellipse cx="0" cy="22" rx="8" ry="6"/><path d="M8 22 V-8 L26 -14 V14"/><ellipse cx="18" cy="16" rx="8" ry="6"/></g>
+  <!-- bilet -->
+  <g transform="translate(150 30) rotate(10)"><path d="M-26 -14 H26 V-5 A5 5 0 0 0 26 5 V14 H-26 V5 A5 5 0 0 0 -26 -5 Z"/><path d="M6 -14 V14" stroke-dasharray="3 4"/></g>
+  <!-- pinezka -->
+  <g transform="translate(262 52) rotate(6)"><path d="M0 22 C-14 6 -16 -2 -16 -8 A16 16 0 0 1 16 -8 C16 -2 14 6 0 22 Z"/><circle cx="0" cy="-8" r="5"/></g>
+  <!-- kalendarz -->
+  <g transform="translate(92 128) rotate(-6)"><rect x="-20" y="-16" width="40" height="34" rx="5"/><path d="M-20 -5 H20 M-10 -22 V-11 M10 -22 V-11"/><circle cx="-8" cy="5" r="1.5"/><circle cx="2" cy="5" r="1.5"/><circle cx="-8" cy="12" r="1.5"/></g>
+  <!-- gwiazdka -->
+  <g transform="translate(212 142) rotate(14)"><path d="M0 -18 L5 -6 L18 -5 L8 3 L11 16 L0 9 L-11 16 L-8 3 L-18 -5 L-5 -6 Z"/></g>
+  <!-- maski teatralne -->
+  <g transform="translate(40 236) rotate(-10)"><path d="M-16 -16 H8 V2 A12 12 0 0 1 -16 2 Z"/><path d="M-10 -8 h4 M0 -8 h4 M-9 2 Q-4 -2 1 2"/></g>
+  <!-- piłka -->
+  <g transform="translate(160 232)"><circle r="16"/><path d="M0 -6 L6 -2 L4 5 L-4 5 L-6 -2 Z M0 -6 V-16 M6 -2 L15 -5 M4 5 L9 13 M-4 5 L-9 13 M-6 -2 L-15 -5"/></g>
+  <!-- serce -->
+  <g transform="translate(270 232) rotate(-8)"><path d="M0 12 C-20 -2 -12 -20 0 -9 C12 -20 20 -2 0 12 Z"/></g>
+  <!-- drobne kropki i krzyżyki wypełniające kafelek -->
+  <circle cx="110" cy="70" r="2.5"/><circle cx="300" cy="140" r="2.5"/><circle cx="100" cy="290" r="2.5"/><circle cx="225" cy="295" r="2.5"/>
+  <path d="M20 160 l8 8 M28 160 l-8 8 M286 300 l8 8 M294 300 l-8 8 M140 180 l6 6 M146 180 l-6 6"/>
+</g>
+</svg>
