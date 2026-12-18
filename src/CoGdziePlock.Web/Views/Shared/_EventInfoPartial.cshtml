@@ -1,0 +1,28 @@
+@model Event
+@* Pasek z datą, miejscem i biletami pod plakatem – jak w makiecie z Figmy *@
+<dl class="info-strip">
+    <div class="info-strip-item">
+        <i class="bi bi-calendar-event" aria-hidden="true"></i>
+        <div>
+            <dt>Data</dt>
+            <dd>
+                @Model.StartDate.ToString("dddd, d MMMM yyyy")<br />
+                godz. @Model.StartDate.ToString("HH:mm")@(Model.EndDate != null ? "–" + Model.EndDate.Value.ToString("HH:mm") : "")
+            </dd>
+        </div>
+    </div>
+    <div class="info-strip-item">
+        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+        <div>
+            <dt>Lokalizacja</dt>
+            <dd>@Model.Location</dd>
+        </div>
+    </div>
+    <div class="info-strip-item">
+        <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+        <div>
+            <dt>Bilety / wstęp</dt>
+            <dd>@Model.TicketText</dd>
+        </div>
+    </div>
+</dl>

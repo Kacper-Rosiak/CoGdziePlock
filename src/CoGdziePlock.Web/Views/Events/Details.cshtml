@@ -1,0 +1,111 @@
+@model Event
+@{
+    ViewData["Title"] = Model.Title;
+    bool isAuthor = (bool)(ViewData["IsAuthor"] ?? false);
+    var similar = ViewData["Similar"] as List<Event> ?? new List<Event>();
+    string pageUrl = Url.Action("Details", "Events", new { id = Model.EventId }, Context.Request.Scheme)!;
+}
+
+<div class="container py-4">
+    @* Panel zgłoszenia – widoczny dla autora, jak w makiecie z Figmy *@
+    @if (isAuthor)
+    {
+        <div class="submission-panel">
+            <div class="submission-box">
+                <p class="mb-1"><i class="bi bi-person" aria-hidden="true"></i> <strong>Zgłaszający</strong><br />@Model.Author?.FullName</p>
+                <p class="mb-0"><i class="bi bi-calendar" aria-hidden="true"></i> <strong>Data zgłoszenia</strong><br />@Model.AddedDate.ToString("dd.MM.yyyy, HH:mm")</p>
+            </div>
+            <div class="submission-box">
+                <p class="mb-1"><i class="bi bi-info-circle" aria-hidden="true"></i> <strong>Status</strong></p>
+                <p class="mb-1">@Model.StatusText</p>
+                @if (Model.Status == EventStatus.Rejected)
+                {
+                    <p class="small mb-0"><strong>Powód odrzucenia:</strong> @Model.ModerationNote</p>
+                }
+                @if (Model.Status == EventStatus.Pending)
+                {
+                    <p class="small mb-0">Wydarzenie pojawi się na stronie po akceptacji administratora.</p>
+                }
+            </div>
+        </div>
+    }
+
+    <div class="row g-4">
+        <div class="@(similar.Count > 0 ? "col-lg-7" : "col-lg-8 mx-auto")">
+            <article>
+                <div class="detail-poster">
+                    <img src="@Model.PosterUrl" alt="@Model.PosterAlt" width="800" height="500" />
+                </div>
+                <partial name="_EventInfoPartial" model="Model" />
+
+                <h1 class="detail-title">@Model.Title</h1>
+                @if (Model.Category != null)
+                {
+                    <p>
+                        <a class="category-chip" asp-action="Index" asp-route-Kategoria="@Model.CategoryId">
+                            <i class="bi bi-@Model.Category.Icon" aria-hidden="true"></i> @Model.Category.Name
+                        </a>
+                    </p>
+                }
+
+                <h2 class="h4 fw-bold mt-4">O wydarzeniu</h2>
+                @* white-space: pre-line zachowuje podział opisu na akapity *@
+                <p class="description">@Model.Description</p>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    @if (!string.IsNullOrEmpty(Model.WebsiteUrl))
+                    {
+                        <a class="btn btn-brand" href="@Model.WebsiteUrl" target="_blank" rel="noopener noreferrer">
+                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Strona wydarzenia<span class="visually-hidden"> (otwiera się w nowej karcie)</span>
+                        </a>
+                    }
+                    @if (Model.Status == EventStatus.Approved)
+                    {
+                        <a class="btn btn-outline-navy" asp-action="Ics" asp-route-id="@Model.EventId">
+                            <i class="bi bi-calendar-plus" aria-hidden="true"></i> Dodaj do kalendarza
+                        </a>
+                        <button type="button" class="btn btn-outline-navy" data-share-url="@pageUrl" data-share-title="@Model.Title">
+                            <i class="bi bi-share" aria-hidden="true"></i> Udostępnij
+                        </button>
+                        <span class="share-status small align-self-center" role="status"></span>
+                    }
+                </div>
+
+                @if (isAuthor && Model.Status != EventStatus.Approved)
+                {
+                    <div class="owner-actions">
+                        <a class="btn btn-outline-navy" asp-action="Edit" asp-route-id="@Model.EventId"><i class="bi bi-pencil" aria-hidden="true"></i> Edytuj zgłoszenie</a>
+                        <form method="post" asp-action="Delete" asp-route-id="@Model.EventId" class="d-inline"
+                              data-confirm="Czy na pewno usunąć to zgłoszenie? Tej operacji nie można cofnąć.">
+                            <button type="submit" class="btn btn-outline-danger"><i class="bi bi-trash" aria-hidden="true"></i> Usuń zgłoszenie</button>
+                        </form>
+                    </div>
+                }
+            </article>
+        </div>
+
+        @if (similar.Count > 0)
+        {
+            <aside class="col-lg-5" aria-labelledby="similar-heading">
+                <h2 id="similar-heading" class="h4 fw-bold">Podobne wydarzenia</h2>
+                <div class="card-grid card-grid-similar">
+                    @foreach (var item in similar)
+                    {
+                        <partial name="_EventCardPartial" model="item" />
+                    }
+                </div>
+            </aside>
+        }
+    </div>
+
+    <p class="text-center mt-5">
+        @if (isAuthor)
+        {
+            <a class="btn btn-brand btn-wide" asp-action="MyEvents">Powrót do moich zgłoszeń</a>
+        }
+        else
+        {
+            <a class="btn btn-brand btn-wide" asp-action="Index">Powrót do listy wydarzeń</a>
+        }
+    </p>
+</div>

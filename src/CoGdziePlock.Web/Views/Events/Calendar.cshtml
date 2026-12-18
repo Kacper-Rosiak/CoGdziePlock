@@ -1,0 +1,100 @@
+@model CalendarViewModel
+@{
+    ViewData["Title"] = "Kalendarz wydarzeń";
+    DateTime firstDay = new DateTime(Model.Year, Model.Month, 1);
+    DateTime previous = firstDay.AddMonths(-1);
+    DateTime next = firstDay.AddMonths(1);
+    string[] dayNames = { "Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd" };
+}
+
+<div class="container py-4">
+    <h1 class="section-title">Kalendarz wydarzeń</h1>
+
+    <div class="calendar-card">
+        <div class="calendar-header">
+            <a class="btn btn-icon" asp-action="Calendar" asp-route-rok="@previous.Year" asp-route-miesiac="@previous.Month">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i><span class="visually-hidden">Poprzedni miesiąc</span>
+            </a>
+            <h2 class="calendar-title" id="calendar-title">@firstDay.ToString("MMMM yyyy")</h2>
+            <a class="btn btn-icon" asp-action="Calendar" asp-route-rok="@next.Year" asp-route-miesiac="@next.Month">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Następny miesiąc</span>
+            </a>
+        </div>
+
+        @* Kalendarz jako tabela: 6 wierszy (tygodnie) po 7 dni *@
+        <table class="calendar-grid" aria-labelledby="calendar-title">
+            <thead>
+                <tr>
+                    @foreach (var name in dayNames)
+                    {
+                        <th scope="col">@name</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @for (int week = 0; week < 6; week++)
+                {
+                    <tr>
+                        @for (int d = 0; d < 7; d++)
+                        {
+                            var day = Model.Days[week * 7 + d];
+                            string css = "";
+                            if (!day.IsCurrentMonth) { css += " other-month"; }
+                            if (day.IsToday) { css += " today"; }
+                            if (day.IsSelected) { css += " selected"; }
+                            if (day.EventCount > 0) { css += " has-events"; }
+
+                            // opis dnia dla czytnika ekranu, np. „20 grudnia 2026, wydarzeń: 2”
+                            string label = day.Date.ToString("d MMMM yyyy") + ", wydarzeń: " + day.EventCount;
+
+                            <td class="@css">
+                                <a asp-action="Calendar" asp-route-rok="@day.Date.Year" asp-route-miesiac="@day.Date.Month"
+                                   asp-route-dzien="@day.Date.ToString("yyyy-MM-dd")" aria-label="@label">
+                                    <span aria-hidden="true">@day.Date.Day</span>
+                                    @if (day.EventCount > 0)
+                                    {
+                                        <span class="event-dot" aria-hidden="true">@day.EventCount</span>
+                                    }
+                                </a>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <p class="calendar-legend small mb-0">
+            <span class="legend-dot" aria-hidden="true"></span> liczba wydarzeń w danym dniu ·
+            <a asp-action="Calendar">Dzisiaj</a>
+        </p>
+    </div>
+
+    <section class="mt-5" aria-labelledby="day-heading">
+        <h2 id="day-heading" class="h3 fw-bold text-center">
+            @if (Model.SelectedDay != null)
+            {
+                @:Wydarzenia: @Model.SelectedDay.Value.ToString("dddd, d MMMM yyyy")
+            }
+            else
+            {
+                @:Wydarzenia w miesiącu: @firstDay.ToString("MMMM yyyy")
+            }
+        </h2>
+
+        @if (Model.Events.Count == 0)
+        {
+            <div class="empty-state">
+                <p>Brak zaplanowanych wydarzeń w tym terminie.</p>
+                <a class="btn btn-brand" asp-action="Index">Zobacz wszystkie nadchodzące wydarzenia</a>
+            </div>
+        }
+        else
+        {
+            <div class="card-grid card-grid-5 mt-3">
+                @foreach (var item in Model.Events)
+                {
+                    <partial name="_EventCardPartial" model="item" />
+                }
+            </div>
+        }
+    </section>
+</div>

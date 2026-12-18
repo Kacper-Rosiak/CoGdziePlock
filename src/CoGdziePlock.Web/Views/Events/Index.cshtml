@@ -1,0 +1,97 @@
+@model EventIndexViewModel
+@{
+    ViewData["Title"] = Model.CategoryName ?? "Wydarzenia";
+    var categories = ViewData["Kategorie"] as List<Category> ?? new List<Category>();
+}
+
+<div class="container py-4">
+    <h1 class="section-title">@(Model.CategoryName == null ? "Wszystkie wydarzenia" : "Kategoria: " + Model.CategoryName)</h1>
+
+    @* Formularz wysyłany metodą GET – filtry trafiają do adresu strony *@
+    <form method="get" asp-action="Index" class="filter-panel" role="search" aria-label="Filtry wydarzeń">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label for="Fraza" class="form-label">Szukaj (nazwa, miejsce, opis)</label>
+                <input id="Fraza" name="Fraza" value="@Model.Phrase" class="form-control" type="search" maxlength="100" placeholder="np. koncert, Stary Rynek" />
+            </div>
+            <div class="col-6 col-md-2">
+                <label for="Kategoria" class="form-label">Kategoria</label>
+                <select id="Kategoria" name="Kategoria" class="form-select">
+                    <option value="">-- wszystkie --</option>
+                    @foreach (var c in categories)
+                    {
+                        <option value="@c.CategoryId" selected="@(c.CategoryId == Model.CategoryId)">@c.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-6 col-md-2">
+                <label for="Wstep" class="form-label">Wstęp</label>
+                <select id="Wstep" name="Wstep" class="form-select">
+                    <option value="">-- dowolny --</option>
+                    <option value="Free" selected="@(Model.Ticket == TicketType.Free)">Bezpłatne</option>
+                    <option value="Paid" selected="@(Model.Ticket == TicketType.Paid)">Płatne</option>
+                    <option value="Reservation" selected="@(Model.Ticket == TicketType.Reservation)">Wymagana rezerwacja</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-2">
+                <label for="Od" class="form-label">Od dnia</label>
+                <input id="Od" name="Od" type="date" class="form-control" value="@Model.DateFrom?.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="col-6 col-md-2">
+                <label for="Do" class="form-label">Do dnia</label>
+                <input id="Do" name="Do" type="date" class="form-control" value="@Model.DateTo?.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="col-6 col-md-3">
+                <label for="Sortowanie" class="form-label">Sortuj</label>
+                <select id="Sortowanie" name="Sortowanie" class="form-select">
+                    <option value="data" selected="@(Model.Sort == "data")">Najbliższe terminy</option>
+                    <option value="nowe" selected="@(Model.Sort == "nowe")">Ostatnio dodane</option>
+                    <option value="nazwa" selected="@(Model.Sort == "nazwa")">Alfabetycznie</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-9 d-flex gap-2 justify-content-md-end">
+                <button type="submit" class="btn btn-brand"><i class="bi bi-funnel" aria-hidden="true"></i> Filtruj</button>
+                <a asp-action="Index" class="btn btn-outline-navy">Wyczyść filtry</a>
+            </div>
+        </div>
+    </form>
+
+    <p class="results-count" role="status">Znaleziono wydarzeń: <strong>@Model.EventCount</strong></p>
+
+    @if (Model.EventCount == 0)
+    {
+        <div class="empty-state">
+            <p>Brak wydarzeń spełniających kryteria. Spróbuj zmienić filtry albo zajrzyj do <a asp-action="Calendar">kalendarza</a>.</p>
+            <a class="btn btn-brand" asp-action="Create">Zgłoś wydarzenie</a>
+        </div>
+    }
+    else
+    {
+        <div class="card-grid">
+            @foreach (var item in Model.Events)
+            {
+                <partial name="_EventCardPartial" model="item" />
+            }
+        </div>
+
+        @* Stronicowanie – linki zachowują wybrane filtry *@
+        @if (Model.PageCount > 1)
+        {
+            <nav aria-label="Stronicowanie wyników" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    @for (int i = 1; i <= Model.PageCount; i++)
+                    {
+                        <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-PageNumber="@i"
+                               asp-route-Fraza="@Model.Phrase" asp-route-Kategoria="@Model.CategoryId" asp-route-Wstep="@Model.Ticket"
+                               asp-route-Od="@Model.DateFrom?.ToString("yyyy-MM-dd")" asp-route-Do="@Model.DateTo?.ToString("yyyy-MM-dd")"
+                               asp-route-Sortowanie="@Model.Sort" aria-current="@(i == Model.PageNumber ? "page" : null)">
+                                <span class="visually-hidden">Strona </span>@i
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+    }
+</div>
