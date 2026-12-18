@@ -1,0 +1,64 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Rejestracja";
+}
+@* Układ „split screen” + formularz – makieta Rys. 12 *@
+<div class="auth-split">
+    <div class="auth-visual auth-visual-alt" aria-hidden="true">
+        <div class="auth-visual-text">
+            <p class="h2 fw-bold">Masz wydarzenie? Pokaż je całemu miastu</p>
+            <p>Konto jest bezpłatne. Zgłoszenia sprawdza administrator, dzięki czemu w serwisie nie ma spamu.</p>
+        </div>
+    </div>
+    <div class="auth-form-wrap">
+        <div class="auth-form">
+            <h1 class="section-title text-start">Załóż konto</h1>
+            <form method="post" asp-action="Register">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-sm-6">
+                        <label asp-for="FirstName" class="form-label"></label>
+                        <input asp-for="FirstName" class="form-control" autocomplete="given-name" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="col-sm-6">
+                        <label asp-for="LastName" class="form-label"></label>
+                        <input asp-for="LastName" class="form-control" autocomplete="family-name" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" autocomplete="new-password" aria-describedby="password-help" />
+                    <div id="password-help" class="form-text">Min. 8 znaków, w tym wielka i mała litera, cyfra oraz znak specjalny.</div>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+                <div class="form-check mb-4">
+                    <input asp-for="AcceptTerms" class="form-check-input" />
+                    <label asp-for="AcceptTerms" class="form-check-label">
+                        Akceptuję <a asp-controller="Home" asp-action="Terms" target="_blank" rel="noopener">regulamin<span class="visually-hidden"> (nowa karta)</span></a>
+                        i <a asp-controller="Home" asp-action="Privacy" target="_blank" rel="noopener">politykę prywatności<span class="visually-hidden"> (nowa karta)</span></a>
+                    </label>
+                    <span asp-validation-for="AcceptTerms" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-brand w-100">Załóż konto</button>
+            </form>
+            <p class="mt-4 mb-0 text-center">Masz już konto? <a asp-action="Login">Zaloguj się</a></p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
