@@ -1,0 +1,32 @@
+@model List<AppUser>
+@{
+    ViewData["Title"] = "Użytkownicy";
+    var adminIds = ViewData["AdminIds"] as List<string> ?? new List<string>();
+}
+<div class="container py-4">
+    <h1 class="section-title">Użytkownicy</h1>
+
+    <form method="get" asp-action="Index" class="d-flex gap-2 justify-content-center mb-4 search-inline" role="search">
+        <label for="Fraza" class="visually-hidden">Szukaj użytkownika</label>
+        <input id="Fraza" name="Fraza" value="@ViewData["Fraza"]" type="search" class="form-control" placeholder="Imię, nazwisko lub e-mail" />
+        <button class="btn btn-brand" type="submit"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Szukaj</span></button>
+    </form>
+
+    <ul class="user-grid list-unstyled">
+        @foreach (var user in Model)
+        {
+            bool isLocked = user.LockoutEnd != null && user.LockoutEnd > DateTimeOffset.Now;
+            <li class="user-card">
+                <span class="profile-avatar"><i class="bi bi-person-circle" aria-hidden="true"></i></span>
+                <h2 class="h6 fw-bold mb-1">@user.FullName</h2>
+                <p class="small mb-2 text-break">@user.Email</p>
+                <p class="mb-2">
+                    @if (adminIds.Contains(user.Id)) { <span class="badge bg-navy">Administrator</span> }
+                    @if (isLocked) { <span class="badge bg-danger">Zablokowany</span> }
+                    <span class="badge bg-light text-dark">zgłoszeń: @user.Events.Count</span>
+                </p>
+                <a class="btn btn-outline-navy btn-sm w-100 mt-auto" asp-action="Details" asp-route-id="@user.Id">Zgłoszenia<span class="visually-hidden"> użytkownika @user.FullName</span></a>
+            </li>
+        }
+    </ul>
+</div>
