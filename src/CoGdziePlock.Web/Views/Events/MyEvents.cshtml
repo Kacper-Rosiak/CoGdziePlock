@@ -1,0 +1,50 @@
+@model List<Event>
+@{
+    ViewData["Title"] = "Moje zgłoszenia";
+    var author = ViewData["Author"] as AppUser;
+    var status = ViewData["Status"] as EventStatus?;
+
+    // dodatkowa informacja dla karty: pokaż status zamiast kategorii
+    var cardData = new ViewDataDictionary(ViewData);
+    cardData["ShowStatus"] = true;
+}
+
+<div class="container py-4">
+    @* Karta profilu – jak w makiecie z Figmy *@
+    <section class="profile-card" aria-label="Twój profil">
+        <span class="profile-avatar"><i class="bi bi-person-circle" aria-hidden="true"></i></span>
+        <h1 class="h4 fw-bold mb-1">@author?.FullName</h1>
+        <p class="mb-1 text-muted">@author?.Email</p>
+        <p class="small mb-0">Konto od @author?.RegisteredDate.ToString("dd.MM.yyyy")</p>
+    </section>
+
+    <h2 class="section-title mt-4">Moje zgłoszenia</h2>
+
+    <ul class="nav nav-pills status-tabs justify-content-center mb-4">
+        <li class="nav-item"><a class="nav-link @(status == null ? "active" : "")" asp-action="MyEvents">Wszystkie (@ViewData["AllCount"])</a></li>
+        <li class="nav-item"><a class="nav-link @(status == EventStatus.Pending ? "active" : "")" asp-action="MyEvents" asp-route-status="Pending">Oczekujące (@ViewData["PendingCount"])</a></li>
+        <li class="nav-item"><a class="nav-link @(status == EventStatus.Approved ? "active" : "")" asp-action="MyEvents" asp-route-status="Approved">Zaakceptowane (@ViewData["ApprovedCount"])</a></li>
+        <li class="nav-item"><a class="nav-link @(status == EventStatus.Rejected ? "active" : "")" asp-action="MyEvents" asp-route-status="Rejected">Odrzucone (@ViewData["RejectedCount"])</a></li>
+    </ul>
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <p>Nie masz jeszcze zgłoszeń w tej zakładce.</p>
+            <a class="btn btn-brand" asp-action="Create"><i class="bi bi-plus-lg" aria-hidden="true"></i> Zgłoś wydarzenie</a>
+        </div>
+    }
+    else
+    {
+        <div class="card-grid card-grid-narrow">
+            @foreach (var item in Model)
+            {
+                <partial name="_EventCardPartial" model="item" view-data="cardData" />
+            }
+        </div>
+    }
+
+    <p class="text-center mt-5">
+        <a class="btn btn-brand btn-wide" asp-controller="Home" asp-action="Index">Powrót</a>
+    </p>
+</div>
