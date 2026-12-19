@@ -7,6 +7,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{8616D52F-A90
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CoGdziePlock.Web", "src\CoGdziePlock.Web\CoGdziePlock.Web.csproj", "{98D58123-1F51-4E95-A9E7-78C954EA7BE3}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{31CE37A6-01F2-4001-974D-25F4A160810E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CoGdziePlock.Tests", "tests\CoGdziePlock.Tests\CoGdziePlock.Tests.csproj", "{E18EB62C-CB9C-4522-89A9-C6F35156F9F4}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -20,8 +24,13 @@ Global
 		{98D58123-1F51-4E95-A9E7-78C954EA7BE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{98D58123-1F51-4E95-A9E7-78C954EA7BE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{98D58123-1F51-4E95-A9E7-78C954EA7BE3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E18EB62C-CB9C-4522-89A9-C6F35156F9F4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E18EB62C-CB9C-4522-89A9-C6F35156F9F4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E18EB62C-CB9C-4522-89A9-C6F35156F9F4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E18EB62C-CB9C-4522-89A9-C6F35156F9F4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{98D58123-1F51-4E95-A9E7-78C954EA7BE3} = {8616D52F-A90A-40C7-83C2-AF73FCB06861}
+		{E18EB62C-CB9C-4522-89A9-C6F35156F9F4} = {31CE37A6-01F2-4001-974D-25F4A160810E}
 	EndGlobalSection
 EndGlobal
