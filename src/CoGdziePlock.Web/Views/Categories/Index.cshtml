@@ -1,0 +1,39 @@
+@model List<Category>
+@{
+    ViewData["Title"] = "Kategorie";
+}
+<div class="container py-4 narrow-wide">
+    <h1 class="section-title">Kategorie wydarzeń</h1>
+    <p class="text-end"><a class="btn btn-brand" asp-action="Create"><i class="bi bi-plus-lg" aria-hidden="true"></i> Dodaj kategorię</a></p>
+
+    <div class="table-responsive panel p-0">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Kolejność</th>
+                    <th scope="col">Nazwa</th>
+                    <th scope="col">Widoczna</th>
+                    <th scope="col" class="text-end">Wydarzenia</th>
+                    <th scope="col" class="text-end">Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.SortOrder</td>
+                        <th scope="row"><i class="bi bi-@item.Icon" aria-hidden="true"></i> @item.Name</th>
+                        <td>@(item.Display ? "tak" : "nie")</td>
+                        <td class="text-end">@item.Events.Count</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-navy" asp-action="Edit" asp-route-id="@item.CategoryId">Edytuj<span class="visually-hidden"> kategorię @item.Name</span></a>
+                            <form method="post" asp-action="Delete" asp-route-id="@item.CategoryId" class="d-inline" data-confirm="Usunąć kategorię @item.Name?">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" disabled="@(item.Events.Count > 0)">Usuń<span class="visually-hidden"> kategorię @item.Name</span></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
