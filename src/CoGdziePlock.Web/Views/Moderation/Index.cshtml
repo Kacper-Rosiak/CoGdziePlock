@@ -1,0 +1,42 @@
+@model List<Event>
+@{
+    ViewData["Title"] = "Zgłoszenia";
+    var status = ViewData["Status"] as EventStatus?;
+
+    // przycisk na karcie prowadzi do ekranu moderacji, a karta pokazuje status
+    var cardData = new ViewDataDictionary(ViewData);
+    cardData["ShowStatus"] = true;
+}
+<div class="container py-4">
+    <h1 class="section-title">Zgłoszenia</h1>
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <ul class="nav nav-pills status-tabs">
+            <li class="nav-item"><a class="nav-link @(status == EventStatus.Pending ? "active" : "")" asp-action="Index" asp-route-status="Pending">Oczekujące</a></li>
+            <li class="nav-item"><a class="nav-link @(status == EventStatus.Approved ? "active" : "")" asp-action="Index" asp-route-status="Approved">Zaakceptowane</a></li>
+            <li class="nav-item"><a class="nav-link @(status == EventStatus.Rejected ? "active" : "")" asp-action="Index" asp-route-status="Rejected">Odrzucone</a></li>
+            <li class="nav-item"><a class="nav-link @(status == null ? "active" : "")" asp-action="Index" asp-route-wszystkie="true">Wszystkie</a></li>
+        </ul>
+        <form method="get" asp-action="Index" class="d-flex gap-2" role="search">
+            <input type="hidden" name="status" value="@status" />
+            <label for="Fraza" class="visually-hidden">Szukaj w zgłoszeniach</label>
+            <input id="Fraza" name="Fraza" value="@ViewData["Fraza"]" type="search" class="form-control" placeholder="Szukaj zgłoszenia..." />
+            <button class="btn btn-brand" type="submit"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Szukaj</span></button>
+        </form>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state"><p><i class="bi bi-check-lg" aria-hidden="true"></i> Brak zgłoszeń o wybranym statusie.</p></div>
+    }
+    else
+    {
+        <div class="card-grid">
+            @foreach (var item in Model)
+            {
+                cardData["CardLink"] = Url.Action("Review", new { id = item.EventId });
+                <partial name="_EventCardPartial" model="item" view-data="cardData" />
+            }
+        </div>
+    }
+</div>

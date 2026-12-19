@@ -1,0 +1,14 @@
+@model Category
+@{
+    ViewData["Title"] = "Nowa kategoria";
+}
+<div class="container py-4 narrow">
+    <h1 class="section-title">Nowa kategoria</h1>
+    <form asp-action="Create" method="post" class="panel">
+        <partial name="_CategoryFormPartial" model="Model" />
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

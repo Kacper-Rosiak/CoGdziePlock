@@ -1,0 +1,31 @@
+@model Category
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+<div class="mb-3">
+    <label asp-for="Name" class="form-label required"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Icon" class="form-label required"></label>
+    <input asp-for="Icon" class="form-control" />
+    <div class="form-text">Nazwa ikony ze strony icons.getbootstrap.com, np. trophy, heart, music-note-beamed.</div>
+    <span asp-validation-for="Icon" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="SortOrder" class="form-label required"></label>
+    <input asp-for="SortOrder" class="form-control" />
+    <span asp-validation-for="SortOrder" class="text-danger"></span>
+</div>
+<div class="form-check mb-4">
+    <input asp-for="Display" class="form-check-input" />
+    <label asp-for="Display" class="form-check-label"></label>
+</div>
+<div class="d-flex gap-2 justify-content-end">
+    <a asp-action="Index" class="btn btn-outline-navy">Anuluj</a>
+    <button type="submit" class="btn btn-brand">Zapisz</button>
+</div>

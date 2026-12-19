@@ -1,0 +1,77 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Panel administratora";
+    int max = 1;
+    foreach (var c in Model.EventsPerCategory)
+    {
+        if (c.Count > max) { max = c.Count; }
+    }
+}
+<div class="container py-4">
+    <h1 class="section-title">Panel administratora</h1>
+
+    <div class="kpi-grid">
+        <a class="kpi-tile kpi-attention" asp-controller="Moderation" asp-action="Index">
+            <span class="kpi-value">@Model.PendingCount</span>
+            <span class="kpi-label">zgłoszeń czeka na moderację</span>
+        </a>
+        <div class="kpi-tile">
+            <span class="kpi-value">@Model.UpcomingCount</span>
+            <span class="kpi-label">nadchodzących wydarzeń na stronie</span>
+        </div>
+        <div class="kpi-tile">
+            <span class="kpi-value">@(Model.AverageReviewHours == null ? "–" : Model.AverageReviewHours.Value.ToString("0.#") + " h")</span>
+            <span class="kpi-label">średni czas moderacji (cel: poniżej 24 h)</span>
+        </div>
+        <a class="kpi-tile" asp-controller="Users" asp-action="Index">
+            <span class="kpi-value">@Model.UserCount</span>
+            <span class="kpi-label">zarejestrowanych użytkowników</span>
+        </a>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <section class="col-lg-6">
+            <div class="panel">
+                <h2 class="h5 fw-bold">Najdłużej oczekujące zgłoszenia</h2>
+                @if (Model.OldestPending.Count == 0)
+                {
+                    <p class="mb-0"><i class="bi bi-check-lg" aria-hidden="true"></i> Wszystkie zgłoszenia zostały rozpatrzone.</p>
+                }
+                else
+                {
+                    <ul class="list-unstyled queue-list mb-0">
+                        @foreach (var item in Model.OldestPending)
+                        {
+                            <li>
+                                <a asp-controller="Moderation" asp-action="Review" asp-route-id="@item.EventId">@item.Title</a>
+                                <span class="small text-muted d-block">@item.Author?.FullName · zgłoszono @item.AddedDate.ToString("dd.MM.yyyy, HH:mm")</span>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </section>
+
+        <section class="col-lg-6">
+            <div class="panel">
+                <h2 class="h5 fw-bold">Opublikowane wydarzenia według kategorii</h2>
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr><th scope="col">Kategoria</th><th scope="col" class="w-50">Udział</th><th scope="col" class="text-end">Liczba</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in Model.EventsPerCategory)
+                        {
+                            <tr>
+                                <th scope="row">@c.Name</th>
+                                <td><progress class="bar" max="@max" value="@c.Count" aria-hidden="true"></progress></td>
+                                <td class="text-end">@c.Count</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <p class="small text-muted mt-2 mb-0">Łącznie: @Model.ApprovedCount zaakceptowanych, @Model.RejectedCount odrzuconych.</p>
+            </div>
+        </section>
+    </div>
+</div>

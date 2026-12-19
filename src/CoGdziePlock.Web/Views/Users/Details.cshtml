@@ -1,0 +1,55 @@
+@model AppUser
+@{
+    ViewData["Title"] = "Aktywność: " + Model.FullName;
+    bool isAdmin = (bool)(ViewData["IsAdmin"] ?? false);
+    bool isLocked = (bool)(ViewData["IsLocked"] ?? false);
+    bool isCurrentUser = (bool)(ViewData["IsCurrentUser"] ?? false);
+
+    var cardData = new ViewDataDictionary(ViewData);
+    cardData["ShowStatus"] = true;
+}
+<div class="container py-4">
+    <p><a asp-action="Index"><i class="bi bi-arrow-left" aria-hidden="true"></i> Wróć do listy użytkowników</a></p>
+
+    <section class="profile-card">
+        <span class="profile-avatar"><i class="bi bi-person-circle" aria-hidden="true"></i></span>
+        <h1 class="h4 fw-bold mb-1">@Model.FullName</h1>
+        <p class="mb-1 text-muted">@Model.Email</p>
+        <p class="small mb-2">Konto od @Model.RegisteredDate.ToString("dd.MM.yyyy")</p>
+        <p class="mb-3">
+            @if (isAdmin) { <span class="badge bg-navy">Administrator</span> }
+            @if (isLocked) { <span class="badge bg-danger">Zablokowany</span> }
+        </p>
+        @if (!isCurrentUser)
+        {
+            <div class="d-flex flex-wrap gap-2 justify-content-center">
+                <form method="post" asp-action="Lock" asp-route-id="@Model.Id" data-confirm="@(isLocked ? "Odblokować konto?" : "Zablokować konto? Użytkownik nie będzie mógł się zalogować.")">
+                    <button type="submit" class="btn btn-sm @(isLocked ? "btn-approve" : "btn-reject")">@(isLocked ? "Odblokuj konto" : "Zablokuj konto")</button>
+                </form>
+                <form method="post" asp-action="ChangeRole" asp-route-id="@Model.Id" data-confirm="@(isAdmin ? "Odebrać uprawnienia administratora?" : "Nadać uprawnienia administratora?")">
+                    <button type="submit" class="btn btn-sm btn-outline-navy">@(isAdmin ? "Odbierz rolę administratora" : "Nadaj rolę administratora")</button>
+                </form>
+            </div>
+        }
+        else
+        {
+            <p class="small mb-0 text-muted">To Twoje konto.</p>
+        }
+    </section>
+
+    <h2 class="section-title mt-4">Zgłoszenia użytkownika (@Model.Events.Count)</h2>
+    @if (Model.Events.Count == 0)
+    {
+        <div class="empty-state"><p>Użytkownik nie zgłosił jeszcze żadnych wydarzeń.</p></div>
+    }
+    else
+    {
+        <div class="card-grid">
+            @foreach (var item in Model.Events.OrderByDescending(e => e.AddedDate))
+            {
+                cardData["CardLink"] = Url.Action("Review", "Moderation", new { id = item.EventId });
+                <partial name="_EventCardPartial" model="item" view-data="cardData" />
+            }
+        </div>
+    }
+</div>

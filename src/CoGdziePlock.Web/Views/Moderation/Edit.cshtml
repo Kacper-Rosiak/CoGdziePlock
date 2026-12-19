@@ -1,0 +1,16 @@
+@model Event
+@{
+    ViewData["Title"] = "Popraw zgłoszenie";
+    ViewData["FormAction"] = "Edit";
+    ViewData["CancelUrl"] = Url.Action("Review", new { id = Model.EventId });
+    ViewData["SubmitText"] = "Zapisz zmiany";
+}
+<div class="container py-4 narrow-wide">
+    <h1 class="section-title">Popraw zgłoszenie</h1>
+    <div class="alert alert-info"><i class="bi bi-info-circle" aria-hidden="true"></i> Poprawki administratora nie zmieniają statusu zgłoszenia.</div>
+    <partial name="_EventFormPartial" model="Model" />
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
