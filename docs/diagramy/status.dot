@@ -1,0 +1,16 @@
+digraph ST {
+  graph [rankdir=LR, fontname="DejaVu Sans", pad=0.3, bgcolor=white, nodesep=0.6];
+  node [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#1a3060"];
+  start [shape=circle, label="", width=0.25, style=filled, fillcolor=black];
+  p [label="Oczekujące\n(Pending)", fillcolor="#fff4e5", color="#c97a1e"];
+  a [label="Zaakceptowane\n(Approved)\nwidoczne publicznie", fillcolor="#e8f5ea", color="#2e8b45"];
+  r [label="Odrzucone\n(Rejected)\n+ powód", fillcolor="#fdecec", color="#c62828"];
+  end [shape=doublecircle, label="", width=0.2, style=filled, fillcolor=black];
+  start -> p [label="użytkownik\nzgłasza"];
+  p -> a [label="administrator\nakceptuje"];
+  p -> r [label="administrator\nodrzuca"];
+  r -> p [label="autor poprawia\ni wysyła ponownie"];
+  p -> end [label="usunięcie"]; a -> end [label="usunięcie\n(administrator)"]; r -> end [label="usunięcie"];
+  a -> a [label="wyróżnienie /\npoprawa treści"];
+}
