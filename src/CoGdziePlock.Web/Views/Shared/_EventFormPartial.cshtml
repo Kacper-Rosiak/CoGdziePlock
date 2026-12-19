@@ -1,0 +1,129 @@
+@model Event
+@{
+    var categories = ViewData["Kategorie"] as List<Category> ?? new List<Category>();
+    string formAction = ViewData["FormAction"] as string ?? "Create";
+    string submitText = ViewData["SubmitText"] as string ?? "Zgłoś wydarzenie";
+    string cancelUrl = ViewData["CancelUrl"] as string ?? "/";
+    int? eventId = null;
+    if (Model.EventId != 0)
+    {
+        eventId = Model.EventId;
+    }
+}
+
+@* enctype="multipart/form-data" jest potrzebny do przesłania pliku z plakatem *@
+<form asp-action="@formAction" asp-route-id="@eventId" method="post" enctype="multipart/form-data" class="event-form">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+    <p class="small text-muted">Pola oznaczone gwiazdką (*) są wymagane.</p>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label required"></label>
+                <input asp-for="Title" class="form-control" placeholder="np. Koncert kolęd w Katedrze" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                    <label asp-for="StartDate" class="form-label required"></label>
+                    <input asp-for="StartDate" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="StartDate" class="text-danger"></span>
+                </div>
+                <div class="col-sm-6">
+                    <label asp-for="EndDate" class="form-label"></label>
+                    <input asp-for="EndDate" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="EndDate" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Location" class="form-label required"></label>
+                <input asp-for="Location" class="form-control" placeholder="np. Płock, Stary Rynek" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label required"></label>
+                <textarea asp-for="Description" class="form-control" rows="7" placeholder="Co się wydarzy? Dla kogo? Czy trzeba coś zabrać?"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="WebsiteUrl" class="form-label"></label>
+                <input asp-for="WebsiteUrl" class="form-control" placeholder="https://" />
+                <span asp-validation-for="WebsiteUrl" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <fieldset class="mb-3">
+                <legend class="form-label fs-6">Bilety / wstęp</legend>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" asp-for="TicketType" value="Free" id="ticket-free" data-ticket-type />
+                    <label class="form-check-label" for="ticket-free">Bezpłatne</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" asp-for="TicketType" value="Paid" id="ticket-paid" data-ticket-type />
+                    <label class="form-check-label" for="ticket-paid">Płatne</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" asp-for="TicketType" value="Reservation" id="ticket-reservation" data-ticket-type />
+                    <label class="form-check-label" for="ticket-reservation">Wymagana rezerwacja</label>
+                </div>
+            </fieldset>
+
+            <div class="mb-3" id="price-group">
+                <label asp-for="Price" class="form-label"></label>
+                <div class="input-group">
+                    <input asp-for="Price" type="number" min="1" max="10000" step="1" class="form-control" />
+                    <span class="input-group-text">zł</span>
+                </div>
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label for="poster" class="form-label">Plakat (JPG lub PNG, do 5 MB):</label>
+                <div class="poster-drop">
+                    @if (!string.IsNullOrEmpty(Model.Poster))
+                    {
+                        <img id="poster-preview" class="poster-preview" src="@Model.PosterUrl" alt="Obecny plakat" />
+                    }
+                    else
+                    {
+                        <img id="poster-preview" class="poster-preview" alt="Podgląd wybranego plakatu" hidden />
+                    }
+                    <i class="bi bi-upload fs-3" aria-hidden="true"></i>
+                    <input id="poster" name="poster" type="file" class="form-control" accept=".jpg,.jpeg,.png" data-poster-input />
+                </div>
+                <span asp-validation-for="Poster" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PosterAlt" class="form-label"></label>
+                <input asp-for="PosterAlt" class="form-control" placeholder="np. Plakat: piłkarze na stadionie" />
+                <div class="form-text">Opis odczyta czytnik ekranu osobie niewidomej.</div>
+                <span asp-validation-for="PosterAlt" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <fieldset class="category-picker">
+        <legend class="section-subtitle required">Wybierz kategorię wydarzenia</legend>
+        <div class="category-options">
+            @foreach (var c in categories)
+            {
+                <div>
+                    <input type="radio" class="btn-check" asp-for="CategoryId" value="@c.CategoryId" id="cat-@c.CategoryId" />
+                    <label class="btn btn-pill" for="cat-@c.CategoryId"><i class="bi bi-@c.Icon" aria-hidden="true"></i> @c.Name</label>
+                </div>
+            }
+        </div>
+        <span asp-validation-for="CategoryId" class="text-danger d-block text-center"></span>
+    </fieldset>
+
+    <div class="d-flex justify-content-center gap-3 mt-4">
+        <a href="@cancelUrl" class="btn btn-outline-navy btn-wide-sm">Anuluj</a>
+        <button type="submit" class="btn btn-brand btn-wide-sm">@submitText</button>
+    </div>
+</form>

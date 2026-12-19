@@ -1,0 +1,22 @@
+@model Event
+@{
+    ViewData["Title"] = "Edytuj zgłoszenie";
+    ViewData["FormAction"] = "Edit";
+    ViewData["CancelUrl"] = Url.Action("MyEvents", "Events");
+    ViewData["SubmitText"] = "Zapisz i wyślij ponownie";
+}
+<div class="form-page">
+    <div class="form-page-side" aria-hidden="true"></div>
+    <div class="form-page-content">
+        <h1 class="section-title">Edytuj zgłoszenie</h1>
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle" aria-hidden="true"></i> Po zapisaniu zmian zgłoszenie ponownie trafi do sprawdzenia przez administratora.
+        </div>
+        <partial name="_EventFormPartial" model="Model" />
+    </div>
+    <div class="form-page-side form-page-side-right" aria-hidden="true"></div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
